@@ -29,8 +29,12 @@ class MedicineController extends Controller
             'quantity' => 'required|integer',
             'expiration_date' => 'required|date',
             'price' => 'required|numeric',
-            'status' => 'required'
         ]);
+
+        // Automatic expiration status
+        $status = $request->expiration_date < now()->toDateString()
+            ? 'Expired'
+            : 'Not Expired';
 
         Medicine::create([
             'medicine_name' => $request->medicine_name,
@@ -39,7 +43,7 @@ class MedicineController extends Controller
             'quantity' => $request->quantity,
             'expiration_date' => $request->expiration_date,
             'price' => $request->price,
-            'status' => $request->status
+            'expiration_status' => $status
         ]);
 
         return redirect()->route('medicines.index')
@@ -58,8 +62,12 @@ class MedicineController extends Controller
             'quantity' => 'required|integer',
             'expiration_date' => 'required|date',
             'price' => 'required|numeric',
-            'status' => 'required'
         ]);
+
+        // Automatic expiration status
+        $status = $request->expiration_date < now()->toDateString()
+            ? 'Expired'
+            : 'Not Expired';
 
         $medicine = Medicine::findOrFail($id);
 
@@ -70,7 +78,7 @@ class MedicineController extends Controller
             'quantity' => $request->quantity,
             'expiration_date' => $request->expiration_date,
             'price' => $request->price,
-            'status' => $request->status
+            'status' => $status
         ]);
 
         return redirect()->route('medicines.index')

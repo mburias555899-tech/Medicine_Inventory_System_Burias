@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('medicine_name');
             $table->string('generic_name');
-            $table->integer('category');
+            $table->string('category');
             $table->integer('quantity');
             $table->date('expiration_date');
             $table->decimal('price', 8, 2);
-            $table->string('status');
+            $table->string('expiration_status');
             $table->timestamps();
         });
     }

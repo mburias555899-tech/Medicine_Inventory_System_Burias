@@ -15,6 +15,6 @@ class Medicine extends Model
         'quantity',
         'expiration_date',
         'price',
-        'status',
+        'expiration_status',
     ];
 }
